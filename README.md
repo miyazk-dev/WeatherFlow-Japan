@@ -1,6 +1,12 @@
 # WeatherFlow Japan v1.0.0
 
-Android 8.0（API 26）以上の個人用天気アプリ。Kotlin、Jetpack Compose Material 3。広告・課金・アカウント・計測用SDK・専用サーバーなし。一般公開や Play Store 配信はしません。アプリ ID: `jp.weatherflow.japan`。
+Android 8.0（API 26）以上の個人用天気アプリ。Kotlin、Jetpack Compose Material 3。広告・課金・アカウント・計測用SDK・専用サーバーなし。Android向けのベータ版を公開中です。Play Storeでは配信していません。アプリ ID: `jp.weatherflow.japan`。
+
+## Androidベータ版
+
+[リリース情報](https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/tag/v1.0.0-beta.1) ／ [ベータAPKをダウンロード](https://github.com/miyazk-dev/WeatherFlow-Japan-Releases/releases/download/v1.0.0-beta.1/WeatherFlow-Japan-v1.0.0-debug.apk)
+
+Android 8.0以上。テスト署名済みの動作確認版です。正式版・Play Store版ではありません。正式署名の手順は [Windowsへの引き継ぎ](docs/WINDOWS-HANDOFF.md) を参照してください。
 
 ## 画面
 - 「いま」：気温・最寄りアメダス・直近1時間の降水、円形降水確率、警報の要約とデータ取得時刻。
@@ -37,5 +43,5 @@ JDK 17、Android SDK 35 / Build Tools 35.0.0、Gradle Wrapper 8.9（SHA-256固�
 
 リリースAPKは未署名。デバッグAPKはAndroid SDKの標準テスト署名で、正式APKとの上書き互換はありません。正式鍵もパスワードもGitHubに載せません。Windowsでの手順は [docs/WINDOWS-HANDOFF.md](docs/WINDOWS-HANDOFF.md)。
 
-## 非公開リポジトリとActions
-個人アカウントにリポジトリを作る場合は必ず **Private** を選択。共同編集者を追加しないでください。ローカルの動作確認と修正が終わってから、Privateであることを再確認したうえで初回pushしてください。GitHub Actionsの定義はPrivate以外ではビルドせず、短期間だけ非公開のArtifactsに結果を置きます。正式署名、GitHub Releases、Pages、ストア公開は行いません。Actionsの無償枠を超える利用・課金を有効化する必要はありません。
+## GitHub Actions
+既存のビルドワークフローはPrivateリポジトリに限って実行する設定です。公開リポジトリではそのビルドジョブは実行されません。正式署名はWindowsで実施し、鍵とパスワードはGitHubに登録しません。
