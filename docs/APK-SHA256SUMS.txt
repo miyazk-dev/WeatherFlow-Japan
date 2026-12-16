@@ -1,0 +1,2 @@
+48c63b7838071ce6a3b5ee29000560fc37940111a7f3d4203b92ecb9fd98e709  WeatherFlow-Japan-v1.0.0-debug.apk
+0499c1ba220c2af0def9720cb7a752f6da6841360343172a0c617c0695e4cbb2  WeatherFlow-Japan-v1.0.0-release-unsigned.apk

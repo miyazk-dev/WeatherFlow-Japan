@@ -1,0 +1,74 @@
+name: Android private build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ github.event.repository.private == true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout (no stored checkout credential)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Select JDK 17 and install SDK 35
+        shell: bash
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Check light and dark text contrast
+        run: python3 tools/check_contrast.py
+      - name: Run unit tests and lint
+        run: bash ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:lintDebug
+      - name: Build both variants and verify APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew --no-daemon :app:assembleDebug :app:assembleRelease
+          sdk="${ANDROID_HOME:?Missing Android SDK}/build-tools/35.0.0"
+          mkdir -p artifacts
+          release=app/build/outputs/apk/release/app-release-unsigned.apk
+          debug=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$release"
+          test -s "$debug"
+          unzip -tq "$release"
+          python3 tools/check_apk_content.py "$release" "$debug"
+          if "$sdk/apksigner" verify "$release" >/dev/null 2>&1; then
+            echo 'Unexpectedly signed release APK; stopping.' >&2
+            exit 1
+          fi
+          "$sdk/apksigner" verify --min-sdk-version 26 "$debug"
+          cp "$release" artifacts/WeatherFlow-Japan-v1.0.0-release-unsigned.apk
+          cp "$debug" artifacts/WeatherFlow-Japan-v1.0.0-debug.apk
+          (cd artifacts && sha256sum ./*.apk > SHA256SUMS.txt)
+      - name: Retain APKs privately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: weatherflow-japan-apks
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain unit test and lint reports privately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: weatherflow-japan-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/tests/
+            app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+          retention-days: 7
+

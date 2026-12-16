@@ -1,0 +1,10 @@
+<resources>
+    <string name="wf_widget_compact_label">WeatherFlow 天気（小）</string>
+    <string name="wf_widget_wide_label">WeatherFlow 天気（横長）</string>
+    <string name="wf_widget_default_area">WeatherFlow</string>
+    <string name="wf_widget_default_temp">—°C</string>
+    <string name="wf_widget_default_pop">降水 —</string>
+    <string name="wf_widget_default_time">開いて設定</string>
+    <string name="wf_widget_default_weather">アプリから現在地を設定</string>
+    <string name="wf_widget_default_badge">気象庁データ</string>
+</resources>

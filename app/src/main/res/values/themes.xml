@@ -1,0 +1,8 @@
+<resources>
+    <style name="WeatherFlowTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#101C28</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
